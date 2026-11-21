@@ -59,7 +59,11 @@
 
 ### 数据来源的机理
 
-证书透明（Certificate Transparency，CT）日志是只追加、可公开审计的证书签发记录。证书签发时，其中的 SAN 被提交进日志，任何人都能从日志侧读到新名字，**不需要访问目标主机、目标权威服务器或目标递归解析器**。名字在证书签发的那一刻就已成为公开信息，见官方资料（本章不引具体 RFC 编号）。
+证书透明（Certificate Transparency，CT）的协议规范是 [RFC 6962]（v1，2013，Experimental；已被 [RFC 9162] 取代，后者为 v2，2021，同为 Experimental）。它要解决的问题是 CA 误签发：规范把日志定义成**只追加、任何人都能公开审计**的证书记录仓库——注意它并不阻止误签发，而是让“被写进名字里的那一方”能事后发现误签发。日志在结构上是一棵 Merkle 树，追加性靠 Merkle 一致性证明（consistency proof）保证，某一证书是否真的进了日志靠审计证明（audit proof）验证；每个被接受的提交都会先拿到一个 SCT（Signed Certificate Timestamp），它是日志“会在最大合并延迟 MMD 内把它并入树”的承诺。证书里的 SAN（含通配符名）连同 precert 一起成为日志叶子，任何人都能从日志侧读到这些新名字，**不需要访问目标主机、目标权威服务器或目标递归解析器**。
+
+这套机制常被讲成“RFC 强制每个合规证书实时写入公开日志”，不够准确，这里按条文说清：RFC 本身并没有逐字命令 CA 必须写日志，它规定的是**TLS 客户端应拒绝没有有效 SCT 的证书**；正是这条客户端约束，加上浏览器把 SCT 作为接受证书的前提，才在实践中迫使 CA 与站点把证书提交到日志。而且也不算“实时秒级”——日志只承诺在 MMD 内并入，SCT 在提交时就返回，监测者随后才看到条目。名字在证书提交的那一刻就成了公开信息，但 CT 的价值恰恰在于这份公开不由目标控制：目标既不发布它，也撤不回它。
+
+常说的“拉下公开日志、订阅证书流”，在 [RFC 6962] 的术语里对应**监测者（monitor）**：它反复取回最新的 STH（Signed Tree Head），拉下新增条目，并用一致性证明核对日志没有回退或分叉；持续盯着某个域名的监测者，就能在该域新证书出现的第一时间收到通知。Subdomain 枚举能拿到的只是“被签过证书的名字”——它不覆盖纯内部名、从没申请过证书的子域，也不等于一份完整的子域清单，这一点与第 29 章的局限表一致。
 
 被动 DNS 是另一类公开或半公开的历史视图：采集点把观测到的「名字 → 记录 → 首次/末次见到时间」聚合起来，因此能给出**已经下线**的名字与旧的记录值。它的价值不在于「现在有什么」，而在于「曾经有什么」——下线的记录往往正是配置残留最集中的地方。
 
@@ -294,16 +298,17 @@ scope 依据    : <授权书编号 / 签署方 / 允许的动作类别>
 - 授权纪律是前置条件：只读公开数据可自由查，主动查询、区传送请求、解析器探测与任何内网动作必须先写进书面 scope；发现可接管资源不要 claim，只记指纹并通知资产方。
 - 侦察链六阶段的可见性不单调：被动收集在目标侧零信号，名字枚举噪声最大，区结构与解析器探测是低频高纯度事件，信任记录枚举在流量上最像正常业务，内网阶段的信号干脆换了采集点。
 - 六类统一字段是唯一 FQDN 数、QTYPE 分布、NXDOMAIN 比、单源 qps、AXFR 尝试、CH 类查询；前四类量类要先有基线，后两类质类单次即可成事件，不该混进同一条聚合规则。
+- 证书透明由 [RFC 6962]（已被 [RFC 9162] 取代）定义：只追加的 Merkle 日志 + SCT + 监测者/审计者；它靠“客户端拒绝无 SCT 证书”而非“RFC 强制 CA 实时写日志”落地，CT 覆盖的只是签过证书的名字，不是完整子域清单。
 - DNSSEC 的签名否定应答让签名区可被枚举，[RFC 5155] 的 NSEC3 是为抗枚举而设计；这是数据完整性机制的取舍，与 DoT / DoH / DoQ 的传输加密无关，两者不能互相替代。
 - 第 29 章是防守侧自查与加固（阈值表、nft 骨架、悬空 CNAME 指纹表）；信号最终喂给第 31 章的告警与第 29 章的检测模型。
 
 ## 参考资料
 
-- RFC 1035，*Domain Names — Implementation and Specification*（区传送与记录类型基础）：https://www.rfc-editor.org/rfc/rfc1035
+- RFC 6962，*Certificate Transparency*（CT v1，已被 RFC 9162 取代）：https://www.rfc-editor.org/rfc/rfc6962
+- RFC 9162，*Certificate Transparency Version 2.0*（CT v2）：https://www.rfc-editor.org/rfc/rfc9162
 - RFC 5155，*DNSSEC Hashed Authenticated Denial of Existence*（NSEC3 抗枚举设计）：https://www.rfc-editor.org/rfc/rfc5155
 - RFC 5358，*Preventing Use of Recursive Nameservers in Reflector Attacks*（开放递归解析器）：https://www.rfc-editor.org/rfc/rfc5358
 - RFC 5737，*IPv4 Address Blocks Reserved for Documentation*（本书示例地址段）：https://www.rfc-editor.org/rfc/rfc5737
 - RFC 2308，*Negative Caching of DNS Queries*（负缓存与 NXDOMAIN）：https://www.rfc-editor.org/rfc/rfc2308
 - RFC 7208，*Sender Policy Framework (SPF)*（`include:` 链）：https://www.rfc-editor.org/rfc/rfc7208
 - OWASP Web Security Testing Guide（授权测试纪律与 "Do not claim it"）：https://owasp.org/www-project-web-security-testing-guide/
-- Unbound 官方文档（`access-control`、`hide-identity` / `hide-version` 等条目按名称检索）：https://unbound.docs.nlnetlabs.nl/en/latest/

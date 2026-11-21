@@ -78,6 +78,7 @@
 | [RFC 6844](https://www.rfc-editor.org/rfc/rfc6844) | DNS Certification Authority Authorization (CAA) Resource Record | Jan 2013 | PROPOSED STANDARD | 已被替代 | 邮件 / 证书 / 公钥发布 |
 | [RFC 6891](https://www.rfc-editor.org/rfc/rfc6891) | Extension Mechanisms for DNS (EDNS(0)) | Apr 2013 | INTERNET STANDARD | 有效 | 缓存 / 应答语义 / EDNS |
 | [RFC 6944](https://www.rfc-editor.org/rfc/rfc6944) | Applicability Statement: DNS Security (DNSSEC) DNSKEY Algorithm Implementation Status | Apr 2013 | PROPOSED STANDARD | 已被替代 | DNSSEC / 信任链 |
+| [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962) | Certificate Transparency | Jun 2013 | EXPERIMENTAL | 已被替代 | 邮件 / 证书 / 公钥发布 |
 | [RFC 6975](https://www.rfc-editor.org/rfc/rfc6975) | Signaling Cryptographic Algorithm Understanding in DNS Security Extensions (DNSSEC) | Jul 2013 | PROPOSED STANDARD | 有效 | DNSSEC / 信任链 |
 | [RFC 7129](https://www.rfc-editor.org/rfc/rfc7129) | Authenticated Denial of Existence in the DNS | Feb 2014 | INFORMATIONAL | 有效 | DNS 基础 / 术语 / 实现 |
 | [RFC 7208](https://www.rfc-editor.org/rfc/rfc7208) | Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1 | Apr 2014 | PROPOSED STANDARD（有修订） | 有效 | 邮件 / 证书 / 公钥发布 |
@@ -116,6 +117,7 @@
 | [RFC 9096](https://www.rfc-editor.org/rfc/rfc9096) | Improving the Reaction of Customer Edge Routers to IPv6 Renumbering Events | Aug 2021 | BEST CURRENT PRACTICE | 有效 | IPv6 / 地址与 RA |
 | [RFC 9103](https://www.rfc-editor.org/rfc/rfc9103) | DNS Zone Transfer over TLS | Aug 2021 | PROPOSED STANDARD | 有效 | DNS 基础 / 术语 / 实现 |
 | [RFC 9156](https://www.rfc-editor.org/rfc/rfc9156) | DNS Query Name Minimisation to Improve Privacy | Nov 2021 | PROPOSED STANDARD | 有效 | 查询隐私 / 加密传输 |
+| [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162) | Certificate Transparency Version 2.0 | Dec 2021 | EXPERIMENTAL | 有效 | 邮件 / 证书 / 公钥发布 |
 | [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180) | Hybrid Public Key Encryption | Feb 2022 | INFORMATIONAL | 有效 | 其他 / 网络基础设施 |
 | [RFC 9230](https://www.rfc-editor.org/rfc/rfc9230) | Oblivious DNS over HTTPS | Jun 2022 | EXPERIMENTAL | 有效 | 查询隐私 / 加密传输 |
 | [RFC 9250](https://www.rfc-editor.org/rfc/rfc9250) | DNS over Dedicated QUIC Connections | May 2022 | PROPOSED STANDARD | 有效 | 查询隐私 / 加密传输 |
