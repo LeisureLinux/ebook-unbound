@@ -244,6 +244,7 @@ DNS 由几十份 RFC 共同定义，同一个词在不同年代的文档里含�
 
 - **存根解析器（stub resolver）**、**递归解析器（recursive resolver）**、**转发器（forwarder）**、**权威服务器（authoritative server）**、**缓存解析器（caching resolver）** 是不同角色，一台进程可以同时扮演多个，但概念上不能互换。
 - **区（zone）** 是管理边界，**域（domain）** 是命名空间中的子树；**委派（delegation）** 是父区把子区的权威指出去，不等同于区切本身。
+- **区顶点（apex / zone apex）**：区域树中持有 SOA 与对应权威 NS RRset 的那个节点，[RFC 4033] 定义为"区切的子侧名字"。严格说 apex 是数据结构概念，origin 是它在区文件里的实现（`$ORIGIN`），两者常被混用，[RFC 1034] 则用"top node of the zone"作同义词。日常说的"裸域"（如 `example.org`，相对 `www.example.org`）即指 apex；第 2 章讲 SVCB AliasMode（[RFC 9460]）时提到的"在 apex 做别名"，正是 CNAME 在 apex 上做不到的。
 - **肯定应答 / 否定应答 / 引用（referral）** 的判据被重新表述，并顺带更新了 [RFC 2308] 对 NODATA 的措辞。
 - 明确 "QNAME minimisation"、"aggressive use of DNSSEC-validated cache" 等较新术语的所指。
 

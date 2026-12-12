@@ -12,6 +12,7 @@
 | ADNS | Authoritative DNS | 权威 DNS（非正式缩写，本书只作行文简写） |
 | ALPN | Application-Layer Protocol Negotiation | TLS 应用层协议协商；HTTPS/SVCB 记录里的 `alpn` 参数 |
 | anycast | — | 任播：多个节点宣告同一服务地址 |
+| apex | zone apex | 区顶点/裸域：持有 SOA 与权威 NS RRset 的节点，日常指不带 www 的域名本身；[RFC 8499] |
 | AXFR | Authoritative Zone Transfer | 全量区域传送 |
 | BGP | Border Gateway Protocol | 边界网关协议；anycast 与权威路由宣告的基础 |
 | BIND | Berkeley Internet Name Domain | 最广泛部署的 DNS 实现 |

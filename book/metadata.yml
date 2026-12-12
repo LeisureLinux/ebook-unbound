@@ -39,5 +39,5 @@ description: |
   全书以原创实战经验为主，所有配置均配验证命令与回滚点。
 rights: "© 2026 @LeisureLinux. 正文以 CC BY-SA 4.0 发布；构建脚本为 MIT。"
 ibooks:
-  version: 0.7.3
+  version: 0.7.4
 ...
